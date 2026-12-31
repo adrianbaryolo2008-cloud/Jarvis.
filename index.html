@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS</title>
+<style>
+body {
+  background: #080d1b;
+  color: #00d9ff;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+h1 { font-size: 42px; }
+button {
+  background: #00bde8;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+#respuesta { color: white; }
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>Tu asistente personal inteligente</p>
+<button onclick="hablar()"> ACTIVAR JARVIS </button>
+<p id="respuesta">Esperando órdenes...</p>
+
+<script>
+function hablar() {
+  let mensaje = "Hola, jefe. Soy Jarvis. Estoy listo para ayudarte.";
+  document.getElementById("respuesta").innerText = mensaje;
+  let voz = new SpeechSynthesisUtterance(mensaje);
+  voz.lang = "es-ES";
+  speechSynthesis.speak(voz);
+}
+</script>
+</body>
+</html>
